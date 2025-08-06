@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="//unpkg.com/alpinejs" defer></script>
+  <script src="app.js"></script>
+  <title>Student GPA Summary</title>
+  <style>
+    html {
+      font-size: 0.85rem;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    td, th {
+      padding: 8px;
+      text-align: left;
+    }
+
+    table, th, tr, td {
+      border-collapse: collapse;
+      border: 1px solid #d3d3d3;
+    }
+
+    .col {
+      display: inline-block;
+      vertical-align: top;
+      margin-left: 10px;
+    }
+
+    .hdr th {
+      text-align: right;
+      padding-right: 5px;
+    }
+
+    h2 {
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+
+<body x-data="gpaApp()" x-init="init()">
+
+  <div class="col" x-show="gpas.length !== 0">
+    <h2>Student GPA Summary</h2>
+
+    <!-- ✅ Dropdown for Year Filter -->
+    <label for="year">Select Year: </label>
+    <select x-model="selectedYear" id="year">
+      <option value="">All Years</option>
+      <template x-for="yr in years" :key="yr">
+        <option :value="yr" x-text="yr"></option>
+      </template>
+    </select>
+
+    <!-- ✅ GPA Table -->
+    <table>
+      <tr>
+        <th>Reg No</th>
+        <th>Name</th>
+        <th>Year</th>
+        <th>Total Credits</th>
+        <th>Student GPA</th>
+        <th>Batch GPA</th>
+        <th>Grade</th>
+      </tr>
+      <template x-for="(gpa, index) in filteredAndSortedGPA()" :key="index">
+        <tr>
+          <td x-text="gpa.student_registration"></td>
+          <td x-text="gpa.student_name"></td>
+          <td x-text="gpa.year"></td>
+          <td x-text="gpa.total_credit_hours"></td>
+          <td x-text="gpa.student_annual_gpa"></td>
+          <td x-text="gpa.batch_gpa"></td>
+          <td x-text="gpa.overall_final_grade_for_year"></td>
+        </tr>
+      </template>
+    </table>
+  </div>
+
+  <!-- ✅ Pagination -->
+  <div class="col" style="margin-top: 1rem;">
+    <button @click="prevPage()" :disabled="page === 1">Previous</button>
+    Page <span x-text="page"></span> of <span x-text="totalPages()"></span>
+    <button @click="nextPage()" :disabled="page === totalPages()">Next</button>
+  </div>
+
+</body>
+
+</html>
